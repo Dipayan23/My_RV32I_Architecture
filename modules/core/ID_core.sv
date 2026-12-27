@@ -32,15 +32,6 @@ module ID_core (
 
 logic [2:0] ID_instruction_type;
 
-logic [1:0] ID_ALUSrcA;
-logic [1:0] ID_ALUSrcB;
-
-logic       ID_MemRead;
-logic       ID_MemWrite;
-
-logic [1:0] ID_RegWDsrc;
-logic       ID_RegWrite;
-
 control_unit control_unit_inst(
     .opcode(ID_opcode),
     .Jump(ID_Jump),

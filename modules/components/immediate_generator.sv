@@ -24,6 +24,9 @@ always_comb begin
         3'b100:begin    // For J type of instruction
             immediate = {{11{instruction[31]}},instruction[31],instruction[10:1],instruction[11],instruction[19:12],1'b0};
         end
+        3'b110:begin    //JALR type instruction
+            immediate = {{20{instruction[31]}},instruction[31:20]};
+        end
         default:begin
             immediate = 32'b0;
         end 

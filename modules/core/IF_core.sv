@@ -8,7 +8,7 @@ module IF_core (
     input logic Branch_mispredict,
     input logic EX_Branch_taken,
     input logic EX_Branch,
-    input logic EX_Branch_actual_target,
+    input logic [31:0] EX_Branch_actual_target,
 
     output logic [31:0] current_PC,
     output logic [31:0] instruction,
@@ -56,10 +56,10 @@ PC_Controller PC_Controller_inst(
     .EX_Jump(EX_Jump),
     .EX_Jump_target(EX_Jump_target),
     .Branch_EST(Branch_EST),
-    .Branch_Prediction_target(Branch_Prediction_target),
+    .Branch_Prediction_target(Branch_Prediction_Target),
     .Branch_actual_target(EX_Branch_actual_target),
     .Branch_mispredict(Branch_mispredict),
     .next_PC(next_PC)
-)
+);
     
 endmodule

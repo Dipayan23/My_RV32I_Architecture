@@ -71,7 +71,7 @@ module EX_MEM_Register (
             MEM_MemWrite <= 1'b0;
             MEM_RegWDsrc <= '0;
             MEM_RegWrite <= 1'b0;
-            MEM_current_PC<-32'b0;
+            MEM_current_PC<=32'b0;
 
         end
 

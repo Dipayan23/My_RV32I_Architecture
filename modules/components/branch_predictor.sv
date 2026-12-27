@@ -86,7 +86,7 @@ module branch_predictor #(
 
     always_ff @(posedge clk or negedge rst) begin
 
-        if (rst) begin
+        if (!rst) begin
 
             // Initialize all entries to Weakly Not Taken
             for (i = 0; i < BHT_ENTRIES; i = i + 1) begin

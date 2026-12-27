@@ -87,11 +87,11 @@ logic [31:0] EX_srcB;
 logic [31:0] forward_unit_muxA_input [1:0];
 logic [31:0] forward_unit_muxB_input [1:0];
 
-forward_unit_muxA_input[0] = EX_srcA_temp;
-forward_unit_muxA_input[1] = FU_resultA;
+assign forward_unit_muxA_input[0] = EX_srcA_temp;
+assign forward_unit_muxA_input[1] = FU_resultA;
 
-forward_unit_muxB_input[0] = EX_srcB_temp;
-forward_unit_muxB_input[1] = FU_resultB
+assign forward_unit_muxB_input[0] = EX_srcB_temp;
+assign forward_unit_muxB_input[1] = FU_resultB
 
 mux #(
     .DATA_WIDTH(32),
@@ -125,7 +125,7 @@ Jump_logic Jump_logic_inst (
     .EX_read_data1(EX_read_data1),
     .EX_immediate(EX_immediate),
     .EX_Jump_target(EX_Jump_target)
-)
+);
 
     
 endmodule

@@ -37,11 +37,11 @@ logic [31:0] ID_immediate;
 
 logic ID_Jump;
 logic ID_Branch;
-logic ID_ALUSrcA;
-logic ID_ALUSrcB;
+logic [1:0] ID_ALUSrcA;
+logic [1:0] ID_ALUSrcB;
 logic ID_MemRead;
 logic ID_MemWrite;
-logic ID_RegWDsrc;
+logic [1:0] ID_RegWDsrc;
 logic ID_RegWrite;
 
 logic [4:0] ID_rs1;
@@ -64,7 +64,7 @@ logic [1:0] EX_ALUSrcA;
 logic [1:0] EX_ALUSrcB;
 logic EX_MemRead;
 logic EX_MemWrite;
-logic EX_RegWDsrc;
+logic [1:0] EX_RegWDsrc;
 logic EX_RegWrite;
 
 logic [4:0] EX_rs1;
@@ -86,8 +86,7 @@ logic [31:0] EX_Jump_target;
 logic [3:0] EX_alu_op;
 
 logic EX_Branch_mispredict;
-logic EX_Branch_taken;
-logic [31:0] EX_Jump_target;
+logic EX_Branch_taken;  
 
 // ============================================================
 //                    EX/MEM REGISTER
@@ -102,7 +101,7 @@ logic [4:0]  MEM_rd;
 
 logic MEM_MemRead;
 logic MEM_MemWrite;
-logic MEM_RegWDsrc;
+logic [1:0] MEM_RegWDsrc;
 logic MEM_RegWrite;
 
 logic [31:0] MEM_current_PC;
@@ -124,7 +123,7 @@ logic [31:0] WB_PC_plus4;
 
 logic [4:0] WB_rd;
 
-logic WB_RegWDsrc;
+logic [1:0] WB_RegWDsrc;
 logic WB_RegWrite;
 
 // ============================================================
@@ -447,7 +446,7 @@ forward_unit forward_unit_inst (
 
     .WB_rd(WB_rd),
     .WB_RegWrite(WB_RegWrite),
-    .WB_WriteBackData(WB_write_data),
+    .WB_WriteBackData(WB_result),
 
     .EX_ALUSrcA(EX_ALUSrcA),
     .EX_ALUSrcB(EX_ALUSrcB),
@@ -471,6 +470,6 @@ hazard_unit hazard_unit_inst (
     .rs2(ID_rs2),
     .stall(stall),
     .ID_EX_Flush(ID_EX_Flush)
-)
+);
 
 endmodule

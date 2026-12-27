@@ -16,7 +16,7 @@ module hazard_unit (
 
 );
 
-    import opcode::*;
+    import opcode_pkg::*;
 
     logic uses_of_rs1;
     logic uses_of_rs2;

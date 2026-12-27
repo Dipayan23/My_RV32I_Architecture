@@ -22,10 +22,10 @@ always_comb begin
         7'b0110011:begin
             instruction_type = 3'b000;  // R Type
         end
-        7'b0010011:begin
+        7'b0010011,7'b0000011:begin
             instruction_type = 3'b001;  // I Type
         end
-        7'b0000011,7'b0100011:begin
+        7'b0100011:begin
             instruction_type = 3'b010;  // S Type
         end
         7'b1100011:begin
@@ -36,6 +36,9 @@ always_comb begin
         end
         7'b0110111,7'b0010111:begin
             instruction_type = 3'b101; // LUI/AUIPC
+        end
+        7'b1100111:begin
+            instruction_type = 3'b110;
         end
         default: instruction_type = 3'b111;
     endcase
