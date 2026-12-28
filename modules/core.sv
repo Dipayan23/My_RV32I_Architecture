@@ -5,6 +5,7 @@ module core (
 
 logic stall;
 logic ID_EX_Flush;
+logic flush;
 
 // ============================================================
 //                    IF STAGE SIGNALS
@@ -162,7 +163,8 @@ IF_core IF_core_inst (
 
     .current_PC(IF_current_pc_addr),
     .instruction(IF_instruction),
-    .Branch_EST(IF_Branch_EST)
+    .Branch_EST(IF_Branch_EST),
+    .flush(flush)
 );
 
 
@@ -174,6 +176,7 @@ IF_ID_Register IF_ID_Register_inst (
     .clk(clk),
     .rst(rst),
     .stall(stall),
+    .flush(flush),
 
     .IF_current_pc_addr(IF_current_pc_addr),
     .IF_instruction(IF_instruction),
@@ -233,6 +236,7 @@ ID_EX_Register ID_EX_Register_inst (
     .clk(clk),
     .rst(rst),
     .ID_EX_Flush(ID_EX_Flush),
+    .flush(flush),
 
     // ID stage inputs
     .ID_current_PC(ID_current_pc_addr),

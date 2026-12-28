@@ -2,6 +2,7 @@
 module ID_EX_Register (
     input logic clk,
     input logic rst,
+    input logic flush,
     input logic ID_EX_Flush,
 
     // ==============================
@@ -102,7 +103,7 @@ module ID_EX_Register (
 
         end
 
-        else if(ID_EX_Flush)begin
+        else if(ID_EX_Flush || flush)begin
             // Control Signals
             EX_Jump     <= 1'b0;
             EX_Branch   <= 1'b0;

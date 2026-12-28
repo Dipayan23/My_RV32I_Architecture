@@ -4,6 +4,7 @@ module IF_ID_Register #(
 ) (
     input logic clk,
     input logic rst,
+    input logic flush,
     input logic stall,
 
     input logic [ADDRESS_WIDTH-1:0] IF_current_pc_addr,
@@ -16,7 +17,7 @@ module IF_ID_Register #(
 );
 
 always_ff @( posedge clk or negedge rst) begin
-    if (!rst) begin
+    if (!rst or flush) begin
         ID_current_pc_addr<='0;
         ID_instruction<='0;
         ID_Branch_EST<='0;

@@ -12,7 +12,8 @@ module IF_core (
 
     output logic [31:0] current_PC,
     output logic [31:0] instruction,
-    output logic Branch_EST
+    output logic Branch_EST,
+    output logic flush
 );
 
 logic [31:0] next_PC;
@@ -59,7 +60,8 @@ PC_Controller PC_Controller_inst(
     .Branch_Prediction_target(Branch_Prediction_Target),
     .Branch_actual_target(EX_Branch_actual_target),
     .Branch_mispredict(Branch_mispredict),
-    .next_PC(next_PC)
+    .next_PC(next_PC),
+    .flush(flush)
 );
     
 endmodule
